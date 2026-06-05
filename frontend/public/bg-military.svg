@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#ece3d0"/>
+  
+  <!-- Контурные линии топографии -->
+  <g stroke="#c4b594" fill="none" opacity="0.3">
+    <ellipse cx="200" cy="300" rx="180" ry="120" stroke-width="0.8"/>
+    <ellipse cx="200" cy="300" rx="140" ry="90" stroke-width="0.6"/>
+    <ellipse cx="200" cy="300" rx="100" ry="60" stroke-width="0.5"/>
+    <ellipse cx="600" cy="500" rx="160" ry="100" stroke-width="0.8"/>
+    <ellipse cx="600" cy="500" rx="120" ry="70" stroke-width="0.6"/>
+    <ellipse cx="600" cy="500" rx="80" ry="40" stroke-width="0.5"/>
+    <ellipse cx="400" cy="150" rx="200" ry="80" stroke-width="0.7"/>
+    <ellipse cx="400" cy="150" rx="150" ry="55" stroke-width="0.5"/>
+    <ellipse cx="100" cy="650" rx="140" ry="110" stroke-width="0.7"/>
+    <ellipse cx="100" cy="650" rx="100" ry="75" stroke-width="0.5"/>
+    <ellipse cx="700" cy="200" rx="120" ry="90" stroke-width="0.6"/>
+  </g>
+
+  <!-- Координатная сетка -->
+  <g stroke="#b8a88a" stroke-width="0.3" opacity="0.25">
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+    <line x1="200" y1="0" x2="200" y2="800"/>
+    <line x1="400" y1="0" x2="400" y2="800"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+  </g>
+
+  <!-- Координатные метки -->
+  <g fill="#b8a88a" opacity="0.2" font-family="monospace" font-size="9">
+    <text x="205" y="195">42°N</text>
+    <text x="405" y="395">76°E</text>
+    <text x="605" y="595">Almaty</text>
+    <text x="10" y="195">N-43</text>
+    <text x="10" y="595">N-44</text>
+  </g>
+
+  <!-- Компас -->
+  <g transform="translate(680,100)" opacity="0.15">
+    <circle cx="0" cy="0" r="45" stroke="#8a7e6a" stroke-width="1" fill="none"/>
+    <circle cx="0" cy="0" r="42" stroke="#8a7e6a" stroke-width="0.5" fill="none"/>
+    <polygon points="0,-38 4,-10 -4,-10" fill="#8a2c2b"/>
+    <polygon points="0,38 4,10 -4,10" fill="#8a7e6a"/>
+    <polygon points="-38,0 -10,4 -10,-4" fill="#8a7e6a"/>
+    <polygon points="38,0 10,4 10,-4" fill="#8a7e6a"/>
+    <text x="-4" y="-28" font-family="Oswald" font-size="10" fill="#8a2c2b">N</text>
+    <text x="-3" y="36" font-family="Oswald" font-size="8" fill="#8a7e6a">S</text>
+    <text x="-33" y="4" font-family="Oswald" font-size="8" fill="#8a7e6a">W</text>
+    <text x="26" y="4" font-family="Oswald" font-size="8" fill="#8a7e6a">E</text>
+  </g>
+
+  <!-- Военная звезда -->
+  <g transform="translate(150,500)" opacity="0.08">
+    <polygon points="0,-50 12,-15 50,-15 20,8 30,45 0,22 -30,45 -20,8 -50,-15 -12,-15" fill="#8a2c2b"/>
+  </g>
+
+  <!-- Пунктирные линии (как маршруты войск) -->
+  <g stroke="#a89878" stroke-width="1" opacity="0.15" stroke-dasharray="8,6" fill="none">
+    <path d="M50,100 Q200,180 350,150 Q500,120 650,200"/>
+    <path d="M100,450 Q250,400 400,500 Q550,600 750,550"/>
+    <path d="M300,50 Q350,200 500,350 Q650,400 780,350"/>
+  </g>
+
+  <!-- Треугольники высот -->
+  <g fill="#b8a88a" opacity="0.15">
+    <polygon points="350,280 355,270 360,280"/>
+    <text x="362" y="280" font-family="monospace" font-size="7">1238</text>
+    <polygon points="550,420 555,410 560,420"/>
+    <text x="562" y="420" font-family="monospace" font-size="7">876</text>
+  </g>
+
+  <!-- Перекрестия координат -->
+  <g stroke="#a89878" stroke-width="0.8" opacity="0.12">
+    <line x1="196" y1="200" x2="204" y2="200"/><line x1="200" y1="196" x2="200" y2="204"/>
+    <line x1="396" y1="400" x2="404" y2="400"/><line x1="400" y1="396" x2="400" y2="404"/>
+    <line x1="596" y1="600" x2="604" y2="600"/><line x1="600" y1="596" x2="600" y2="604"/>
+    <line x1="596" y1="200" x2="604" y2="200"/><line x1="600" y1="196" x2="600" y2="204"/>
+    <line x1="196" y1="600" x2="204" y2="600"/><line x1="200" y1="596" x2="200" y2="604"/>
+  </g>
+</svg>

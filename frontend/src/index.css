@@ -1,0 +1,214 @@
+:root {
+  --paper: #ece3d0;
+  --paper-light: #f4ecda;
+  --paper-card: #f7f1e3;
+  --ink: #2e2820;
+  --ink-soft: #5a5142;
+  --ink-faint: #8a7e6a;
+  --accent: #6b6233;
+  --accent-deep: #4a4422;
+  --crimson: #8a2c2b;
+  --line: #d3c6ab;
+  --gold: #a8852c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'PT Serif', Georgia, serif;
+  background-color: #ece3d0;
+  background-image: url('/bg-military.svg');
+  background-size: 800px 800px;
+  background-attachment: fixed;
+  color: #2e2820;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 0.3px; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.4s ease-out; }
+
+/* ── Header ── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(236, 227, 208, 0.97);
+  backdrop-filter: blur(6px);
+  border-bottom: 2px solid var(--accent);
+}
+.header-inner {
+  max-width: 1000px; margin: 0 auto;
+  padding: 10px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+}
+.logo-square { height: 50px; width: auto; cursor: pointer; border-radius: 6px; }
+.logo-round { height: 50px; width: auto; border-radius: 50%; }
+.header-center { text-align: center; flex: 1; }
+.header-center .kz { font-family: 'Oswald'; font-weight: 600; font-size: 15px; color: var(--accent-deep); line-height: 1.1; }
+.header-center .ru { font-size: 11px; color: var(--ink-faint); letter-spacing: 1px; }
+
+/* ── Lang switch ── */
+.lang-switch { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lang-switch button {
+  padding: 5px 11px; border: none; background: transparent;
+  font-family: 'Oswald'; font-size: 12px; font-weight: 500; color: var(--accent);
+}
+.lang-switch button.active { background: var(--accent); color: var(--paper-light); }
+
+/* ── Sidebar menu (слева, overlay) ── */
+.sidebar-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.sidebar-overlay.open { opacity: 1; pointer-events: auto; }
+
+.sidebar {
+  position: fixed; top: 0; left: -300px; width: 280px; height: 100%;
+  background: var(--paper-card); z-index: 201;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+  transition: left 0.3s ease;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.sidebar.open { left: 0; }
+
+.sidebar-header {
+  padding: 20px 18px; border-bottom: 2px solid var(--accent);
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-header img { height: 44px; border-radius: 6px; }
+.sidebar-header .title { font-family: 'Oswald'; font-size: 14px; color: var(--accent-deep); }
+.sidebar-header .sub { font-size: 11px; color: var(--ink-faint); }
+
+.sidebar nav { flex: 1; padding: 12px 0; }
+.sidebar nav button {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 20px;
+  background: none; border: none; border-bottom: 1px solid rgba(211,198,171,0.3);
+  font-family: 'Oswald'; font-size: 15px; color: var(--ink-soft);
+  text-align: left; transition: all 0.15s;
+}
+.sidebar nav button:hover { background: rgba(107,98,51,0.08); color: var(--accent-deep); }
+
+.sidebar-close {
+  position: absolute; top: 16px; right: 14px;
+  background: none; border: none; color: var(--ink-faint); cursor: pointer;
+}
+
+/* ── Layout ── */
+.container { max-width: 880px; margin: 0 auto; padding: 28px 20px 60px; }
+.page-title { font-size: 28px; color: var(--ink); margin-bottom: 4px; }
+.page-sub { font-family: 'PT Serif'; font-style: italic; color: var(--ink-soft); margin-bottom: 26px; font-size: 15px; }
+
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: none; color: var(--accent);
+  font-family: 'Oswald'; font-size: 13px; font-weight: 500;
+  padding: 16px 0; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.back-btn:hover { color: var(--crimson); }
+
+/* ── Hero ── */
+.hero { text-align: center; padding: 44px 20px 30px; }
+.hero .years {
+  font-family: 'Oswald'; font-weight: 700; font-size: 13px; letter-spacing: 6px;
+  color: var(--crimson); margin-bottom: 14px;
+}
+.hero h1 { font-size: 30px; max-width: 640px; margin: 0 auto 12px; color: var(--ink); line-height: 1.15; }
+.hero p { color: var(--ink-soft); max-width: 480px; margin: 0 auto; font-size: 15px; }
+.hero .star { color: var(--gold); font-size: 22px; margin: 0 8px; }
+
+/* ── Tiles ── */
+.grid { display: grid; gap: 14px; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+
+.tile {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  padding: 20px 22px;
+  transition: all 0.2s;
+}
+.tile:hover { border-left-color: var(--crimson); transform: translateX(3px); box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+.tile .tile-num { font-family: 'Oswald'; font-size: 12px; font-weight: 600; color: var(--gold); letter-spacing: 1px; }
+.tile .tile-name { font-family: 'Oswald'; font-size: 18px; font-weight: 500; color: var(--ink); margin-top: 4px; }
+.tile .tile-meta { font-size: 13px; color: var(--ink-faint); font-style: italic; margin-top: 6px; }
+
+.expo-heading {
+  font-family: 'Oswald'; font-size: 13px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--accent-deep);
+  border-bottom: 1px solid var(--line); padding-bottom: 8px; margin: 30px 0 16px;
+}
+
+/* ── Exhibit page (фото своим размером, текст обтекает) ── */
+.exhibit-content {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 28px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+.exhibit-content .exhibit-img {
+  float: left;
+  max-width: 40%;
+  margin: 0 24px 16px 0;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.exhibit-content .exhibit-text {
+  font-size: 16px; line-height: 1.85; color: var(--ink-soft);
+  white-space: pre-line;
+}
+
+/* ── Exhibit button tiles (в витрине — имена как кнопки) ── */
+.exhibit-tile-btn {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 16px 18px;
+}
+.exhibit-thumb {
+  width: 100%; max-height: 140px; object-fit: cover; border-radius: 4px;
+  border: 1px solid var(--line); margin-bottom: 12px;
+}
+.exhibit-thumb-empty {
+  width: 100%; height: 100px; display: flex; align-items: center; justify-content: center;
+  background: #e4d9c2; border-radius: 4px; border: 1px solid var(--line);
+  margin-bottom: 12px; color: var(--ink-faint);
+}
+
+/* ── На телефоне ── */
+@media (max-width: 680px) {
+  .exhibit-content .exhibit-img {
+    float: none; max-width: 100%; width: 100%;
+    margin: 0 0 16px 0;
+  }
+  .hero h1 { font-size: 24px; }
+  .page-title { font-size: 23px; }
+  .logo-square, .logo-round { height: 40px; }
+  .header-center { display: none; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Info page ── */
+.info-content { font-size: 16px; line-height: 1.85; color: var(--ink-soft); white-space: pre-line; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center; padding: 28px 20px;
+  border-top: 2px solid var(--accent);
+  margin-top: 40px;
+  font-family: 'Oswald'; font-size: 11px; letter-spacing: 1px; color: var(--ink-faint);
+}
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--ink-faint); font-style: italic; }
