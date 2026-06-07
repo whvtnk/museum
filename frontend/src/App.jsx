@@ -78,7 +78,7 @@ function Header({ lang, setLang, settings }) {
               ))}
             </div>
             <img src={logoRd} alt="" className="logo-round" />
-            <button onClick={() => setMenuOpen(true)} aria-label="Menu" style={{ background: 'none', border: 'none', color: 'var(--accent)', display: 'flex', cursor: 'pointer' }}>
+            <button onClick={() => setMenuOpen(true)} aria-label="Menu" style={{ background: 'none', border: 'none', color: 'var(--gold-pale)', display: 'flex', cursor: 'pointer' }}>
               <Menu size={24} />
             </button>
           </div>

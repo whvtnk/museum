@@ -62,26 +62,28 @@ function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)' }}>
-      <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, padding: '40px 36px', width: '100%', maxWidth: 380 }}>
-        <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <img src="/logo-square.png" alt="" style={{ height: 60, marginBottom: 12 }} />
+    <div style={{
+      minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      backgroundColor: 'var(--paper)',
+      backgroundImage: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(168,133,44,0.12), transparent 60%), url('/bg-military.svg')",
+      backgroundSize: 'cover, 800px 800px', backgroundRepeat: 'no-repeat, repeat'
+    }}>
+      <div className="adm-card" style={{ width: '100%', maxWidth: 380, padding: '40px 36px', textAlign: 'center' }}>
+        <div style={{ marginBottom: 26 }}>
+          <img src="/logo-square.png" alt="" style={{ height: 60, marginBottom: 12, borderRadius: 8, boxShadow: '0 3px 12px rgba(46,40,32,0.25)' }} />
           <h1 style={{ fontFamily: 'Oswald', fontSize: 22, color: 'var(--ink)' }}>Панель управления</h1>
-          <p style={{ color: 'var(--ink-faint)', fontSize: 13 }}>Музей «Боевой славы»</p>
+          <p style={{ color: 'var(--ink-faint)', fontSize: 13, marginTop: 2 }}>Музей «Боевой славы»</p>
         </div>
         {err && <div style={{ background: '#f5e0e0', color: '#8a2c2b', padding: '10px 14px', borderRadius: 6, fontSize: 13, marginBottom: 16 }}>{err}</div>}
         <div>
-          <input value={u} onChange={e => setU(e.target.value)} placeholder="Логин" style={inputStyle} />
-          <input value={p} onChange={e => setP(e.target.value)} type="password" placeholder="Пароль" style={inputStyle} />
-          <button onClick={submit} disabled={loading} style={btnPrimary}>{loading ? '...' : 'Войти'}</button>
+          <input className="adm-input" style={{ marginBottom: 12 }} value={u} onChange={e => setU(e.target.value)} placeholder="Логин" />
+          <input className="adm-input" style={{ marginBottom: 16 }} value={p} onChange={e => setP(e.target.value)} type="password" placeholder="Пароль" />
+          <button className="adm-btn-primary" style={{ width: '100%' }} onClick={submit} disabled={loading}>{loading ? '...' : 'Войти'}</button>
         </div>
       </div>
     </div>
   )
 }
-
-const inputStyle = { display: 'block', width: '100%', padding: '12px 14px', border: '1px solid var(--line)', borderRadius: 6, fontSize: 15, fontFamily: 'PT Serif', marginBottom: 12, background: 'var(--paper)', color: 'var(--ink)', outline: 'none' }
-const btnPrimary = { display: 'block', width: '100%', padding: '12px', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 6, fontFamily: 'Oswald', fontSize: 15, fontWeight: 500, cursor: 'pointer' }
 
 /* ═══ Admin Layout ═══ */
 const menuItems = [
@@ -99,32 +101,26 @@ function AdminLayout() {
   const nav = useNavigate()
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside style={{ width: 240, background: 'var(--paper-card)', borderRight: '2px solid var(--accent)', padding: '20px 0', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
-        <div style={{ padding: '0 18px 20px', borderBottom: '1px solid var(--line)' }}>
-          <img src="/logo-square.png" alt="" style={{ height: 40 }} />
-          <div style={{ fontFamily: 'Oswald', fontSize: 14, color: 'var(--accent-deep)', marginTop: 8 }}>Админ-панель</div>
-          <div style={{ fontSize: 12, color: 'var(--ink-faint)' }}>{user?.username}</div>
+    <div className="adm-layout">
+      <aside className="adm-sidebar">
+        <div className="adm-brand-box">
+          <img src="/logo-square.png" alt="" className="adm-brand-logo" />
+          <div className="adm-brand">Админ-панель</div>
+          <div className="adm-brand-sub">{user?.username}</div>
         </div>
-        <nav style={{ flex: 1, padding: '12px 0' }}>
+        <nav className="adm-nav">
           {menuItems.map(m => (
-            <button key={m.key} onClick={() => setPage(m.key)} style={{
-              display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '11px 18px',
-              background: page === m.key ? 'rgba(107,98,51,0.12)' : 'none',
-              border: 'none', borderLeft: page === m.key ? '3px solid var(--accent)' : '3px solid transparent',
-              fontFamily: 'Oswald', fontSize: 14, color: page === m.key ? 'var(--accent-deep)' : 'var(--ink-soft)',
-              cursor: 'pointer', textAlign: 'left'
-            }}>
+            <button key={m.key} onClick={() => setPage(m.key)} className={`adm-nav-item ${page === m.key ? 'active' : ''}`}>
               <m.icon size={18} /> {m.label}
             </button>
           ))}
         </nav>
-        <div style={{ padding: '12px 18px', borderTop: '1px solid var(--line)' }}>
-          <button onClick={() => nav('/')} style={{ ...sideBtn, marginBottom: 6 }}><ArrowLeft size={16} /> Сайт посетителей</button>
-          <button onClick={logout} style={sideBtn}><LogOut size={16} /> Выйти</button>
+        <div className="adm-side-foot">
+          <button onClick={() => nav('/')} className="adm-side-btn" style={{ marginBottom: 4 }}><ArrowLeft size={16} /> Сайт посетителей</button>
+          <button onClick={logout} className="adm-side-btn"><LogOut size={16} /> Выйти</button>
         </div>
       </aside>
-      <main style={{ flex: 1, padding: '28px 32px', background: 'var(--paper)', overflowY: 'auto' }}>
+      <main className="adm-main">
         {page === 'floors' && <CrudPage model="floors" title="Этажи" fields={floorFields} />}
         {page === 'expositions' && <CrudPage model="expositions" title="Экспозиции" fields={expoFields} />}
         {page === 'showcases' && <CrudPage model="showcases" title="Витрины" fields={showcaseFields} />}
@@ -135,7 +131,6 @@ function AdminLayout() {
     </div>
   )
 }
-const sideBtn = { display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: '8px 0', background: 'none', border: 'none', fontFamily: 'Oswald', fontSize: 13, color: 'var(--ink-faint)', cursor: 'pointer', textAlign: 'left' }
 
 /* ═══ Generic CRUD Page ═══ */
 const floorFields = [
@@ -198,27 +193,27 @@ function CrudPage({ model, title, fields }) {
   if (editing !== null) {
     return (
       <div>
-        <button onClick={() => setEditing(null)} style={{ ...sideBtn, marginBottom: 16 }}><ArrowLeft size={16} /> Назад к списку</button>
-        <h2 style={{ fontFamily: 'Oswald', fontSize: 22, marginBottom: 20, color: 'var(--ink)' }}>{editing === 'new' ? 'Добавить' : 'Редактировать'}</h2>
-        <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, padding: 24 }}>
+        <button onClick={() => setEditing(null)} className="adm-back"><ArrowLeft size={16} /> Назад к списку</button>
+        <h2 className="adm-h2" style={{ marginBottom: 20 }}>{editing === 'new' ? 'Добавить' : 'Редактировать'}</h2>
+        <div className="adm-card adm-card-pad">
           {fields.map(f => (
             <div key={f.key} style={{ marginBottom: 16 }}>
-              <label style={labelStyle}>{f.label}</label>
+              <label className="adm-label">{f.label}</label>
               {f.type === 'checkbox' ? (
-                <input type="checkbox" checked={!!form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.checked })} />
+                <input type="checkbox" style={{ accentColor: 'var(--accent)', width: 18, height: 18 }} checked={!!form[f.key]} onChange={e => setForm({ ...form, [f.key]: e.target.checked })} />
               ) : f.type === 'select' ? (
-                <select value={form[f.key] || ''} onChange={e => setForm({ ...form, [f.key]: Number(e.target.value) })} style={inputStyle}>
+                <select className="adm-input" value={form[f.key] || ''} onChange={e => setForm({ ...form, [f.key]: Number(e.target.value) })}>
                   <option value="">— выберите —</option>
                   {(selects[f.key] || []).map(o => <option key={o.id} value={o.id}>{o[f.display]}</option>)}
                 </select>
               ) : f.type === 'textarea' ? (
-                <textarea value={form[f.key] || ''} onChange={e => setForm({ ...form, [f.key]: e.target.value })} style={{ ...inputStyle, minHeight: 120 }} />
+                <textarea className="adm-input" style={{ minHeight: 120 }} value={form[f.key] || ''} onChange={e => setForm({ ...form, [f.key]: e.target.value })} />
               ) : (
-                <input type={f.type} value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: f.type === 'number' ? Number(e.target.value) : e.target.value })} style={{ ...inputStyle, width: f.w || '100%' }} />
+                <input className="adm-input" type={f.type} style={f.w ? { width: f.w } : undefined} value={form[f.key] ?? ''} onChange={e => setForm({ ...form, [f.key]: f.type === 'number' ? Number(e.target.value) : e.target.value })} />
               )}
             </div>
           ))}
-          <button onClick={save} style={btnPrimary}><Save size={16} style={{ marginRight: 8 }} /> Сохранить</button>
+          <button onClick={save} className="adm-btn-primary" style={{ marginTop: 6 }}><Save size={16} /> Сохранить</button>
         </div>
       </div>
     )
@@ -226,41 +221,37 @@ function CrudPage({ model, title, fields }) {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-        <h2 style={{ fontFamily: 'Oswald', fontSize: 22, color: 'var(--ink)' }}>{title}</h2>
-        <button onClick={startNew} style={{ ...btnPrimary, width: 'auto', display: 'flex', alignItems: 'center', gap: 8, padding: '10px 18px' }}><Plus size={16} /> Добавить</button>
+      <div className="adm-head-row">
+        <h2 className="adm-h2">{title}</h2>
+        <button onClick={startNew} className="adm-btn-primary"><Plus size={16} /> Добавить</button>
       </div>
-      <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+      <div className="adm-card">
+        <table className="adm-table">
           <thead>
-            <tr style={{ borderBottom: '2px solid var(--accent)', textAlign: 'left' }}>
-              {fields.filter(f => f.type !== 'select').map(f => <th key={f.key} style={thStyle}>{f.label}</th>)}
-              <th style={thStyle}>Действия</th>
+            <tr>
+              {fields.filter(f => f.type !== 'select').map(f => <th key={f.key}>{f.label}</th>)}
+              <th>Действия</th>
             </tr>
           </thead>
           <tbody>
             {items.map(item => (
-              <tr key={item.id} style={{ borderBottom: '1px solid var(--line)' }}>
+              <tr key={item.id}>
                 {fields.filter(f => f.type !== 'select').map(f => (
-                  <td key={f.key} style={tdStyle}>{f.type === 'checkbox' ? (item[f.key] ? '✓' : '—') : item[f.key]}</td>
+                  <td key={f.key}>{f.type === 'checkbox' ? (item[f.key] ? <span className="adm-check-yes">✓</span> : '—') : item[f.key]}</td>
                 ))}
-                <td style={tdStyle}>
-                  <button onClick={() => startEdit(item)} style={iconBtn}><Pencil size={15} /></button>
-                  <button onClick={() => del(item.id)} style={{ ...iconBtn, color: '#8a2c2b' }}><Trash2 size={15} /></button>
+                <td>
+                  <button onClick={() => startEdit(item)} className="adm-icon-btn"><Pencil size={15} /></button>
+                  <button onClick={() => del(item.id)} className="adm-icon-btn adm-icon-del"><Trash2 size={15} /></button>
                 </td>
               </tr>
             ))}
-            {!items.length && <tr><td colSpan={99} style={{ ...tdStyle, textAlign: 'center', color: 'var(--ink-faint)', fontStyle: 'italic' }}>Пока пусто</td></tr>}
+            {!items.length && <tr><td colSpan={99} style={{ textAlign: 'center', color: 'var(--ink-faint)', fontStyle: 'italic', padding: '28px' }}>Пока пусто</td></tr>}
           </tbody>
         </table>
       </div>
     </div>
   )
 }
-const labelStyle = { display: 'block', fontFamily: 'Oswald', fontSize: 13, color: 'var(--accent-deep)', marginBottom: 4, letterSpacing: 0.3 }
-const thStyle = { padding: '12px 14px', fontFamily: 'Oswald', fontSize: 13, color: 'var(--accent-deep)', letterSpacing: 0.5 }
-const tdStyle = { padding: '10px 14px', color: 'var(--ink-soft)' }
-const iconBtn = { background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', padding: 4 }
 
 /* ═══ Exhibits (with image upload) ═══ */
 function ExhibitsPage() {
@@ -294,38 +285,38 @@ function ExhibitsPage() {
   if (editing !== null) {
     return (
       <div>
-        <button onClick={() => setEditing(null)} style={{ ...sideBtn, marginBottom: 16 }}><ArrowLeft size={16} /> Назад</button>
-        <h2 style={{ fontFamily: 'Oswald', fontSize: 22, marginBottom: 20 }}>{editing === 'new' ? 'Добавить экспонат' : 'Редактировать'}</h2>
-        <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, padding: 24 }}>
+        <button onClick={() => setEditing(null)} className="adm-back"><ArrowLeft size={16} /> Назад</button>
+        <h2 className="adm-h2" style={{ marginBottom: 20 }}>{editing === 'new' ? 'Добавить экспонат' : 'Редактировать'}</h2>
+        <div className="adm-card adm-card-pad">
           <div style={{ marginBottom: 16 }}>
-            <label style={labelStyle}>Витрина</label>
-            <select value={form.showcase || ''} onChange={e => setForm({ ...form, showcase: Number(e.target.value) })} style={inputStyle}>
+            <label className="adm-label">Витрина</label>
+            <select className="adm-input" value={form.showcase || ''} onChange={e => setForm({ ...form, showcase: Number(e.target.value) })}>
               <option value="">— выберите —</option>
               {showcases.map(s => <option key={s.id} value={s.id}>{s.name_ru}</option>)}
             </select>
           </div>
           <div style={{ marginBottom: 16 }}>
-            <label style={labelStyle}>Порядок</label>
-            <input type="number" value={form.order ?? 0} onChange={e => setForm({ ...form, order: Number(e.target.value) })} style={{ ...inputStyle, width: 80 }} />
+            <label className="adm-label">Порядок</label>
+            <input className="adm-input" type="number" style={{ width: 80 }} value={form.order ?? 0} onChange={e => setForm({ ...form, order: Number(e.target.value) })} />
           </div>
           <div style={{ marginBottom: 16 }}>
-            <label style={labelStyle}>Фотография</label>
-            {form.image && !imageFile && <img src={form.image} alt="" style={{ maxHeight: 120, borderRadius: 4, marginBottom: 8, display: 'block', border: '1px solid var(--line)' }} />}
+            <label className="adm-label">Фотография</label>
+            {form.image && !imageFile && <img src={form.image} alt="" style={{ maxHeight: 120, borderRadius: 6, marginBottom: 8, display: 'block', border: '1px solid var(--line)', boxShadow: '0 4px 12px rgba(46,40,32,0.15)' }} />}
             <input type="file" accept="image/*" onChange={e => setImageFile(e.target.files[0])} />
           </div>
           {[['title_kz', 'Заголовок (қаз)'], ['title_ru', 'Заголовок (рус)'], ['title_en', 'Заголовок (eng)']].map(([k, l]) => (
             <div key={k} style={{ marginBottom: 16 }}>
-              <label style={labelStyle}>{l}</label>
-              <input type="text" value={form[k] || ''} onChange={e => setForm({ ...form, [k]: e.target.value })} style={inputStyle} />
+              <label className="adm-label">{l}</label>
+              <input className="adm-input" type="text" value={form[k] || ''} onChange={e => setForm({ ...form, [k]: e.target.value })} />
             </div>
           ))}
           {[['text_kz', 'Текст (қаз)'], ['text_ru', 'Текст (рус)'], ['text_en', 'Текст (eng)']].map(([k, l]) => (
             <div key={k} style={{ marginBottom: 16 }}>
-              <label style={labelStyle}>{l}</label>
-              <textarea value={form[k] || ''} onChange={e => setForm({ ...form, [k]: e.target.value })} style={{ ...inputStyle, minHeight: 120 }} />
+              <label className="adm-label">{l}</label>
+              <textarea className="adm-input" style={{ minHeight: 120 }} value={form[k] || ''} onChange={e => setForm({ ...form, [k]: e.target.value })} />
             </div>
           ))}
-          <button onClick={save} style={btnPrimary}><Save size={16} style={{ marginRight: 8 }} /> Сохранить</button>
+          <button onClick={save} className="adm-btn-primary" style={{ marginTop: 6 }}><Save size={16} /> Сохранить</button>
         </div>
       </div>
     )
@@ -333,27 +324,28 @@ function ExhibitsPage() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-        <h2 style={{ fontFamily: 'Oswald', fontSize: 22, color: 'var(--ink)' }}>Экспонаты</h2>
-        <button onClick={startNew} style={{ ...btnPrimary, width: 'auto', display: 'flex', alignItems: 'center', gap: 8, padding: '10px 18px' }}><Plus size={16} /> Добавить</button>
+      <div className="adm-head-row">
+        <h2 className="adm-h2">Экспонаты</h2>
+        <button onClick={startNew} className="adm-btn-primary"><Plus size={16} /> Добавить</button>
       </div>
-      <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
-          <thead><tr style={{ borderBottom: '2px solid var(--accent)', textAlign: 'left' }}>
-            <th style={thStyle}>Фото</th><th style={thStyle}>Заголовок</th><th style={thStyle}>Витрина</th><th style={thStyle}>Действия</th>
+      <div className="adm-card">
+        <table className="adm-table">
+          <thead><tr>
+            <th>Фото</th><th>Заголовок</th><th>Витрина</th><th>Действия</th>
           </tr></thead>
           <tbody>
             {items.map(item => (
-              <tr key={item.id} style={{ borderBottom: '1px solid var(--line)' }}>
-                <td style={tdStyle}>{item.image ? <img src={item.image} alt="" style={{ height: 40, borderRadius: 3 }} /> : <Building2 size={20} color="var(--ink-faint)" />}</td>
-                <td style={tdStyle}>{item.title_ru || item.title_kz || '—'}</td>
-                <td style={tdStyle}>{item.showcase_name || `#${item.showcase}`}</td>
-                <td style={tdStyle}>
-                  <button onClick={() => startEdit(item)} style={iconBtn}><Pencil size={15} /></button>
-                  <button onClick={() => del(item.id)} style={{ ...iconBtn, color: '#8a2c2b' }}><Trash2 size={15} /></button>
+              <tr key={item.id}>
+                <td>{item.image ? <img src={item.image} alt="" style={{ height: 42, borderRadius: 4, border: '1px solid var(--line)' }} /> : <Building2 size={20} color="var(--ink-faint)" />}</td>
+                <td>{item.title_ru || item.title_kz || '—'}</td>
+                <td>{item.showcase_name || `#${item.showcase}`}</td>
+                <td>
+                  <button onClick={() => startEdit(item)} className="adm-icon-btn"><Pencil size={15} /></button>
+                  <button onClick={() => del(item.id)} className="adm-icon-btn adm-icon-del"><Trash2 size={15} /></button>
                 </td>
               </tr>
             ))}
+            {!items.length && <tr><td colSpan={99} style={{ textAlign: 'center', color: 'var(--ink-faint)', fontStyle: 'italic', padding: '28px' }}>Пока пусто</td></tr>}
           </tbody>
         </table>
       </div>
@@ -375,29 +367,31 @@ function InfoPagesPage() {
 
   if (editing) return (
     <div>
-      <button onClick={() => setEditing(null)} style={{ ...sideBtn, marginBottom: 16 }}><ArrowLeft size={16} /> Назад</button>
-      <h2 style={{ fontFamily: 'Oswald', fontSize: 22, marginBottom: 20 }}>Редактировать: {form.slug}</h2>
-      <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, padding: 24 }}>
+      <button onClick={() => setEditing(null)} className="adm-back"><ArrowLeft size={16} /> Назад</button>
+      <h2 className="adm-h2" style={{ marginBottom: 20 }}>Редактировать: {form.slug}</h2>
+      <div className="adm-card adm-card-pad">
         {[['title_kz','Заголовок (қаз)'],['title_ru','Заголовок (рус)'],['title_en','Заголовок (eng)']].map(([k,l]) => (
-          <div key={k} style={{ marginBottom: 16 }}><label style={labelStyle}>{l}</label><input value={form[k]||''} onChange={e => setForm({...form,[k]:e.target.value})} style={inputStyle}/></div>
+          <div key={k} style={{ marginBottom: 16 }}><label className="adm-label">{l}</label><input className="adm-input" value={form[k]||''} onChange={e => setForm({...form,[k]:e.target.value})}/></div>
         ))}
         {[['content_kz','Содержание (қаз)'],['content_ru','Содержание (рус)'],['content_en','Содержание (eng)']].map(([k,l]) => (
-          <div key={k} style={{ marginBottom: 16 }}><label style={labelStyle}>{l}</label><textarea value={form[k]||''} onChange={e => setForm({...form,[k]:e.target.value})} style={{...inputStyle,minHeight:140}}/></div>
+          <div key={k} style={{ marginBottom: 16 }}><label className="adm-label">{l}</label><textarea className="adm-input" style={{ minHeight: 140 }} value={form[k]||''} onChange={e => setForm({...form,[k]:e.target.value})}/></div>
         ))}
-        <button onClick={save} style={btnPrimary}><Save size={16} style={{marginRight:8}}/> Сохранить</button>
+        <button onClick={save} className="adm-btn-primary" style={{ marginTop: 6 }}><Save size={16} /> Сохранить</button>
       </div>
     </div>
   )
 
   return (
     <div>
-      <h2 style={{ fontFamily: 'Oswald', fontSize: 22, marginBottom: 20, color: 'var(--ink)' }}>Инфо-страницы</h2>
-      {pages.map(p => (
-        <div key={p.id} className="tile" style={{ marginBottom: 12, cursor: 'pointer' }} onClick={() => startEdit(p)}>
-          <div className="tile-name">{p.title_ru || p.slug}</div>
-          <div className="tile-meta">{p.slug}</div>
-        </div>
-      ))}
+      <h2 className="adm-h2" style={{ marginBottom: 20 }}>Инфо-страницы</h2>
+      <div className="grid grid-2">
+        {pages.map(p => (
+          <div key={p.id} className="tile" style={{ cursor: 'pointer' }} onClick={() => startEdit(p)}>
+            <div className="tile-name">{p.title_ru || p.slug}</div>
+            <div className="tile-meta">{p.slug}</div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
@@ -423,33 +417,34 @@ function SettingsPage() {
 
   return (
     <div>
-      <h2 style={{ fontFamily: 'Oswald', fontSize: 22, marginBottom: 20, color: 'var(--ink)' }}>Настройки сайта</h2>
-      <div style={{ background: 'var(--paper-card)', border: '1px solid var(--line)', borderRadius: 8, padding: 24 }}>
+      <h2 className="adm-h2" style={{ marginBottom: 20 }}>Настройки сайта</h2>
+      <div className="adm-card adm-card-pad" style={{ maxWidth: 620 }}>
         {[['site_title_kz','Название сайта (қаз)'],['site_title_ru','Название сайта (рус)'],['site_title_en','Название сайта (eng)']].map(([k,l]) => (
-          <div key={k} style={{ marginBottom: 16 }}><label style={labelStyle}>{l}</label><input value={form[k]||''} onChange={e => setForm({...form,[k]:e.target.value})} style={inputStyle}/></div>
+          <div key={k} style={{ marginBottom: 16 }}><label className="adm-label">{l}</label><input className="adm-input" value={form[k]||''} onChange={e => setForm({...form,[k]:e.target.value})}/></div>
         ))}
-        <div style={{ display: 'flex', gap: 20, marginBottom: 16 }}>
-          <div><label style={labelStyle}>Основной цвет (фон)</label><input type="color" value={form.primary_color||'#ece3d0'} onChange={e => setForm({...form,primary_color:e.target.value})} /></div>
-          <div><label style={labelStyle}>Акцентный цвет</label><input type="color" value={form.accent_color||'#6b6233'} onChange={e => setForm({...form,accent_color:e.target.value})} /></div>
+        <div style={{ display: 'flex', gap: 24, marginBottom: 18 }}>
+          <div><label className="adm-label">Основной цвет (фон)</label><input type="color" style={colorInput} value={form.primary_color||'#ece3d0'} onChange={e => setForm({...form,primary_color:e.target.value})} /></div>
+          <div><label className="adm-label">Акцентный цвет</label><input type="color" style={colorInput} value={form.accent_color||'#6b6233'} onChange={e => setForm({...form,accent_color:e.target.value})} /></div>
         </div>
-        <div style={{ display: 'flex', gap: 24, marginBottom: 20 }}>
+        <div style={{ display: 'flex', gap: 24, marginBottom: 20, flexWrap: 'wrap' }}>
           <div>
-            <label style={labelStyle}>Квадратный логотип</label>
-            {form.logo_square && <img src={form.logo_square} alt="" style={{ height: 60, display: 'block', marginBottom: 8 }} />}
+            <label className="adm-label">Квадратный логотип</label>
+            {form.logo_square && <img src={form.logo_square} alt="" style={{ height: 60, display: 'block', marginBottom: 8, borderRadius: 6 }} />}
             <input type="file" accept="image/*" onChange={e => setLogoSq(e.target.files[0])} />
           </div>
           <div>
-            <label style={labelStyle}>Круглый логотип</label>
-            {form.logo_round && <img src={form.logo_round} alt="" style={{ height: 60, display: 'block', marginBottom: 8 }} />}
+            <label className="adm-label">Круглый логотип</label>
+            {form.logo_round && <img src={form.logo_round} alt="" style={{ height: 60, display: 'block', marginBottom: 8, borderRadius: '50%' }} />}
             <input type="file" accept="image/*" onChange={e => setLogoRd(e.target.files[0])} />
           </div>
         </div>
-        <button onClick={save} style={btnPrimary}><Save size={16} style={{marginRight:8}}/> Сохранить</button>
-        {saved && <div style={{ color: 'var(--accent)', marginTop: 12, fontFamily: 'Oswald', fontSize: 13 }}>✓ Сохранено!</div>}
+        <button onClick={save} className="adm-btn-primary"><Save size={16} /> Сохранить</button>
+        {saved && <span style={{ color: 'var(--accent)', marginLeft: 14, fontFamily: 'Oswald', fontSize: 13, fontWeight: 600 }}>✓ Сохранено!</span>}
       </div>
     </div>
   )
 }
+const colorInput = { width: 46, height: 34, border: '1px solid var(--line)', borderRadius: 6, cursor: 'pointer', background: 'var(--paper-light)', padding: 2 }
 
 /* ═══ Main Export ═══ */
 export default function AdminPanel() {
