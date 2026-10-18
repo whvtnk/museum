@@ -68,3 +68,18 @@ npm run dev                           # http://localhost:3000
 ## Ссылки витрин (для будущих QR-кодов)
 
 `http://САЙТ/showcase/<id>` — напр. `/showcase/1` = Герои-лётчики
+
+
+## Скриншоты
+
+| Главная (список этажей) | Витрины на этаже |
+|---|---|
+| ![Главная](screenshots/01-home.png) | ![Этаж](screenshots/02-floor.png) |
+
+| Экспонаты в витрине | Страница экспоната |
+|---|---|
+| ![Витрина](screenshots/03-showcase.png) | ![Экспонат](screenshots/04-exhibit.png) |
+
+**Админ-панель** (кастомная, `/admin-panel`):
+
+![Админ-панель](screenshots/05-admin.png)
